@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Acerca | Trux-up')
+@section('title', __('general.create_account') . ' | Trux-up')
 
 @section('content')
 
@@ -11,64 +11,75 @@
       <div class="col-lg-8 col-md-10">
         <div class="text-center mb-4">
           <h1 class="fw-bold mb-1">
-            <i class="fa-solid fa-user-plus me-2 text-primary"></i>Crear Cuenta
+            <i class="fa-solid fa-user-plus me-2 text-primary"></i>{{ __('general.create_account') }}
           </h1>
-          <p class="text-muted">Únete a Trux-up y disfruta de miles de productos</p>
+          <p class="text-muted">{{ __('general.join_truxup') }}</p>
         </div>
 
         <div class="login-card p-4">
-          <form id="registerForm" novalidate>
+          @if ($errors->any())
+              <div class="alert alert-danger">
+                  <ul class="mb-0">
+                      @foreach ($errors->all() as $error)
+                          <li>{{ $error }}</li>
+                      @endforeach
+                  </ul>
+              </div>
+          @endif
+
+          <form id="registerForm" method="POST" action="{{ route('register') }}">
+            @csrf
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-user me-2 text-primary"></i>Nombre Completo</label>
-                <input type="text" class="form-control" id="registerName" placeholder="Tu nombre completo" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-user me-2 text-primary"></i>{{ __('general.full_name') }}</label>
+                <input type="text" name="name" class="form-control" id="registerName" value="{{ old('name') }}" placeholder="Tu nombre completo" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-id-card me-2 text-primary"></i>DNI / Cédula</label>
-                <input type="text" class="form-control" id="registerDNI" placeholder="12345678" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-id-card me-2 text-primary"></i>{{ __('general.dni') }}</label>
+                <input type="text" name="dni" class="form-control" id="registerDNI" value="{{ old('dni') }}" placeholder="12345678" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-person me-2 text-primary"></i>Sexo</label>
-                <select class="form-select" id="registerSex" required>
-                  <option value="" disabled selected>Selecciona tu sexo</option>
-                  <option value="masculino">Masculino</option>
-                  <option value="femenino">Femenino</option>
-                  <option value="otro">Otro</option>
-                  <option value="prefiero-no">Prefiero no especificar</option>
+                <label class="form-label fw-bold"><i class="fa-solid fa-person me-2 text-primary"></i>{{ __('general.gender') }}</label>
+                <select name="sexo" class="form-select" id="registerSex" required>
+                  <option value="" disabled {{ old('sexo') ? '' : 'selected' }}>{{ __('general.select_gender') }}</option>
+                  <option value="masculino" {{ old('sexo') == 'masculino' ? 'selected' : '' }}>{{ __('general.male') }}</option>
+                  <option value="femenino" {{ old('sexo') == 'femenino' ? 'selected' : '' }}>{{ __('general.female') }}</option>
+                  <option value="otro" {{ old('sexo') == 'otro' ? 'selected' : '' }}>{{ __('general.other') }}</option>
+                  <option value="prefiero-no" {{ old('sexo') == 'prefiero-no' ? 'selected' : '' }}>{{ __('general.prefer_not_say') }}</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-calendar me-2 text-primary"></i>Fecha de Nacimiento</label>
-                <input type="date" class="form-control" id="registerBirthDate" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-calendar me-2 text-primary"></i>{{ __('general.birthdate') }}</label>
+                <input type="date" name="fecha_nacimiento" class="form-control" id="registerBirthDate" value="{{ old('fecha_nacimiento') }}" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-envelope me-2 text-primary"></i>Correo Electrónico</label>
-                <input type="email" class="form-control" id="registerEmail" placeholder="tu@email.com" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-envelope me-2 text-primary"></i>{{ __('general.email') }}</label>
+                <input type="email" name="email" class="form-control" id="registerEmail" value="{{ old('email') }}" placeholder="tu@email.com" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-phone me-2 text-primary"></i>Teléfono</label>
-                <input type="tel" class="form-control" id="registerPhone" placeholder="+51 (1) 234-5678" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-phone me-2 text-primary"></i>{{ __('general.phone') }}</label>
+                <input type="tel" name="telefono" class="form-control" id="registerPhone" value="{{ old('telefono') }}" placeholder="+51 (1) 234-5678" required>
               </div>
               <div class="col-md-8">
-                <label class="form-label fw-bold"><i class="fa-solid fa-map-marker-alt me-2 text-primary"></i>Dirección</label>
-                <input type="text" class="form-control" id="registerAddress" placeholder="Calle, número, apartamento" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-map-marker-alt me-2 text-primary"></i>{{ __('general.address') }}</label>
+                <input type="text" name="direccion" class="form-control" id="registerAddress" value="{{ old('direccion') }}" placeholder="Calle, número, apartamento" required>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-bold"><i class="fa-solid fa-building me-2 text-primary"></i>Ciudad</label>
-                <input type="text" class="form-control" id="registerCity" placeholder="Lima" required>
+                <label class="form-label fw-bold"><i class="fa-solid fa-building me-2 text-primary"></i>{{ __('general.city') }}</label>
+                <input type="text" name="ciudad" class="form-control" id="registerCity" value="{{ old('ciudad') }}" placeholder="Lima" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-lock me-2 text-primary"></i>Contraseña</label>
+                <label class="form-label fw-bold"><i class="fa-solid fa-lock me-2 text-primary"></i>{{ __('general.password') }}</label>
                 <div class="input-group">
-                  <input type="password" class="form-control" id="registerPassword" placeholder="Mínimo 8 caracteres" required>
+                  <input type="password" name="password" class="form-control" id="registerPassword" placeholder="{{ __('general.min_chars') }}" required>
                   <button type="button" class="btn btn-outline-secondary" id="togglePass1"><i class="fa-solid fa-eye"></i></button>
                 </div>
-                <small class="text-muted"><i class="fa-solid fa-circle-info me-1 text-primary"></i>Mayúsculas, minúsculas y números</small>
+                <small class="text-muted"><i class="fa-solid fa-circle-info me-1 text-primary"></i>{{ __('general.password_hint') }}</small>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-bold"><i class="fa-solid fa-lock me-2 text-primary"></i>Confirmar Contraseña</label>
+                <label class="form-label fw-bold"><i class="fa-solid fa-lock me-2 text-primary"></i>{{ __('general.confirm_password') }}</label>
                 <div class="input-group">
-                  <input type="password" class="form-control" id="confirmPassword" placeholder="Confirma tu contraseña" required>
+                  <input type="password" name="password_confirmation" class="form-control" id="confirmPassword" placeholder="Confirma tu contraseña" required>
                   <button type="button" class="btn btn-outline-secondary" id="togglePass2"><i class="fa-solid fa-eye"></i></button>
                 </div>
               </div>
@@ -76,79 +87,48 @@
                 <div class="form-check">
                   <input class="form-check-input" type="checkbox" id="terms" required>
                   <label class="form-check-label text-muted" for="terms">
-                    Acepto los <a href="#" class="fw-bold text-decoration-none text-primary">términos y condiciones</a> y la <a href="#" class="fw-bold text-decoration-none text-primary">política de privacidad</a>
+                    {{ __('general.accept_terms') }} <a href="#" class="fw-bold text-decoration-none text-primary">{{ __('general.terms_conditions') }}</a> y la <a href="#" class="fw-bold text-decoration-none text-primary">{{ __('general.privacy_policy') }}</a>
                   </label>
                 </div>
               </div>
               <div class="col-12">
                 <button type="submit" class="btn btn-login-submit">
-                  <i class="fa-solid fa-user-check me-2"></i>Crear Cuenta
+                  <i class="fa-solid fa-user-check me-2"></i>{{ __('general.create_account') }}
                 </button>
               </div>
             </div>
 
             <div class="d-flex align-items-center my-3">
-              <hr class="flex-grow-1"><span class="px-3 text-muted small">O regístrate con</span><hr class="flex-grow-1">
+              <hr class="flex-grow-1"><span class="px-3 text-muted small">{{ __('general.or_register_with') }}</span><hr class="flex-grow-1">
             </div>
             <div class="d-flex justify-content-center gap-2 mb-3">
-              <button type="button" class="btn btn-social-login" style="width:130px;"><i class="fa-brands fa-google me-1"></i>Google</button>
-              <button type="button" class="btn btn-social-login" style="width:130px;"><i class="fa-brands fa-facebook me-1"></i>Facebook</button>
+              <a href="{{ route('google.redirect') }}" class="btn btn-social-login d-flex align-items-center justify-content-center" style="width:130px;">
+                <i class="fa-brands fa-google me-1"></i>Google
+              </a>
+              <a href="{{ route('facebook.redirect') }}" class="btn btn-social-login d-flex align-items-center justify-content-center" style="width:130px;">
+                <i class="fa-brands fa-facebook me-1"></i>Facebook
+              </a>
             </div>
           </form>
         </div>
 
         <div class="text-center mt-3">
-          <p class="text-muted">¿Ya tienes cuenta? <a href="login.html" class="fw-bold text-decoration-none text-primary">Inicia sesión aquí</a></p>
-          <small class="text-muted"><i class="fa-solid fa-shield-halved me-1 text-success"></i>Tu información está segura con encriptación bancaria.</small>
+          <p class="text-muted">{{ __('general.have_account') }} <a href="{{ route('login') }}" class="fw-bold text-decoration-none text-primary">{{ __('general.login_here') }}</a></p>
+          <small class="text-muted"><i class="fa-solid fa-shield-halved me-1 text-success"></i>{{ __('general.secure_encryption') }}</small>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div id="global-footer"></div>
+@endsection
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<script src="js/alerts.js"></script>
-<script src="js/cart.js"></script>
-<script type="module">
-import { register } from './js/auth.js';
-
-document.getElementById('registerForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const name     = document.getElementById('registerName').value.trim();
-  const email    = document.getElementById('registerEmail').value.trim();
-  const pass     = document.getElementById('registerPassword').value;
-  const confirm  = document.getElementById('confirmPassword').value;
-  const city     = document.getElementById('registerCity').value;
-  const address  = document.getElementById('registerAddress').value;
-  const termsChk = document.getElementById('terms').checked;
-
-  if (!name || !email || !pass) { showToast('Completa todos los campos requeridos', 'warning'); return; }
-  if (pass.length < 8)          { showToast('La contraseña debe tener al menos 8 caracteres', 'danger'); return; }
-  if (pass !== confirm)         { showToast('Las contraseñas no coinciden', 'danger'); return; }
-  if (!termsChk)                { showToast('Debes aceptar los términos y condiciones', 'warning'); return; }
-
-  // UI Feedback
-  const submitBtn = this.querySelector('button[type="submit"]');
-  const originalText = submitBtn.innerHTML;
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Registrando...';
-
-  const result = await register({ name, email, password: pass, city, address });
-
-  if (result.success) {
-    showToast(`¡Bienvenido a Trux-up, ${result.user.name}!`, 'success');
-    setTimeout(() => window.location.href = 'index.html', 1200);
-  } else {
-    showToast(result.message || 'Error al registrarse', 'danger');
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalText;
-  }
-});
-
+@push('scripts')
+<script>
 function toggleVis(btnId, inputId) {
-  document.getElementById(btnId).addEventListener('click', function() {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener('click', function() {
     const inp = document.getElementById(inputId);
     const icon = this.querySelector('i');
     inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -158,5 +138,4 @@ function toggleVis(btnId, inputId) {
 toggleVis('togglePass1', 'registerPassword');
 toggleVis('togglePass2', 'confirmPassword');
 </script>
-</body>
-</html>
+@endpush

@@ -13,9 +13,7 @@ return new class extends Migration
     {
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre',100);
-            $table->string('descripcion',255);
-            $table->string('image',255);
+            $table->string('nombre', 100);
             $table->boolean('estado')->default(true);
             $table->timestamps();
         });

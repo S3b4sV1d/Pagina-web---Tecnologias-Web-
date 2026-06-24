@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->string('marca')->nullable();
             $table->string('modelo')->nullable();
             $table->boolean('estado')->default(true);
+            $table->decimal('rating', 3, 2)->default(0);
 
             // Relación: Un producto pertenece a una categoría
             // Usamos foreignId para seguir las convenciones de Laravel

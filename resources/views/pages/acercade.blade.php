@@ -1,23 +1,23 @@
 @extends('layouts.app')
 
-@section('title', 'Acerca | Trux-up')
+@section('title', __('general.about') . ' | Trux-up')
 
 @section('content')
-  
+
     <section class="hero-section py-5" style="background: linear-gradient(135deg, var(--trux-primary) 0%, var(--trux-dark) 100%);">
       <div class="container text-center py-5">
-        <h1 class="display-4 fw-bold text-white mb-3">Acerca de Trux-up</h1>
-        <p class="lead text-white-50 mb-4 mx-auto" style="max-width: 800px;">Conoce nuestra historia, valores y la pasión que nos impulsa a ser líderes en e-commerce.</p>
+        <h1 class="display-4 fw-bold text-white mb-3">{{ __('general.about_title') }}</h1>
+        <p class="lead text-white-50 mb-4 mx-auto" style="max-width: 800px;">{{ __('general.about_desc') }}</p>
         <a href="#formulario-contacto" class="btn btn-light btn-lg fw-bold px-5 rounded-pill">
-          <i class="fa-solid fa-envelope me-2"></i>Contáctanos
+          <i class="fa-solid fa-envelope me-2"></i>{{ __('general.contact_us') }}
         </a>
       </div>
     </section>
 
- 
+
     <section class="py-5" style="background-color: var(--bg-color);">
       <div class="container">
-        <h2 class="section-title">Nuestra Historia</h2>
+        <h2 class="section-title">{{ __('general.our_history') }}</h2>
 
         <div class="timeline">
           <div class="timeline-item">
@@ -25,9 +25,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-rocket"></i></div>
               <div class="timeline-year">2015</div>
-              <div class="timeline-badge">INICIO</div>
-              <div class="timeline-title">El Inicio</div>
-              <p class="timeline-description">Fundamos Trux-up con la visión de revolucionar el comercio electrónico en Latinoamérica, ofreciendo productos de calidad a precios accesibles.</p>
+              <div class="timeline-badge">{{ __('general.tl_start_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_start_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_start_desc') }}</p>
             </div>
           </div>
 
@@ -36,9 +36,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-globe"></i></div>
               <div class="timeline-year">2017</div>
-              <div class="timeline-badge">EXPANSIÓN</div>
-              <div class="timeline-title">Expansión Regional</div>
-              <p class="timeline-description">Expandimos nuestras operaciones a 5 países, alcanzando más de 100,000 clientes satisfechos en la región.</p>
+              <div class="timeline-badge">{{ __('general.tl_expand_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_expand_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_expand_desc') }}</p>
             </div>
           </div>
 
@@ -47,9 +47,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-lightbulb"></i></div>
               <div class="timeline-year">2019</div>
-              <div class="timeline-badge">INNOVACIÓN</div>
-              <div class="timeline-title">Innovación Tecnológica</div>
-              <p class="timeline-description">Implementamos sistemas avanzados de logística y un nuevo portal web con experiencia de usuario mejorada.</p>
+              <div class="timeline-badge">{{ __('general.tl_innov_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_innov_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_innov_desc') }}</p>
             </div>
           </div>
 
@@ -58,9 +58,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-leaf"></i></div>
               <div class="timeline-year">2021</div>
-              <div class="timeline-badge">SOSTENIBLE</div>
-              <div class="timeline-title">Sostenibilidad</div>
-              <p class="timeline-description">Iniciamos programas de responsabilidad social y adoptamos prácticas ecológicas en nuestras operaciones.</p>
+              <div class="timeline-badge">{{ __('general.tl_sustain_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_sustain_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_sustain_desc') }}</p>
             </div>
           </div>
 
@@ -69,9 +69,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-crown"></i></div>
               <div class="timeline-year">2023</div>
-              <div class="timeline-badge">LIDERAZGO</div>
-              <div class="timeline-title">Liderazgo Global</div>
-              <p class="timeline-description">Nos consolidamos como uno de los principales marketplaces de Latinoamérica con más de 1 millón de clientes activos.</p>
+              <div class="timeline-badge">{{ __('general.tl_leader_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_leader_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_leader_desc') }}</p>
             </div>
           </div>
 
@@ -80,9 +80,9 @@
             <div class="timeline-content">
               <div class="timeline-icon"><i class="fa-solid fa-star"></i></div>
               <div class="timeline-year">2026</div>
-              <div class="timeline-badge">HOY</div>
-              <div class="timeline-title">Hoy</div>
-              <p class="timeline-description">Continuamos innovando para brindar la mejor experiencia de compra en línea a nuestros clientes en toda la región.</p>
+              <div class="timeline-badge">{{ __('general.tl_today_badge') }}</div>
+              <div class="timeline-title">{{ __('general.tl_today_title') }}</div>
+              <p class="timeline-description">{{ __('general.tl_today_desc') }}</p>
             </div>
           </div>
         </div>
@@ -92,46 +92,38 @@
     <!-- Nuestros Valores -->
     <section class="py-5" style="background-color: var(--bg-card);">
       <div class="container">
-        <h2 class="section-title">Nuestros Valores</h2>
+        <h2 class="section-title">{{ __('general.our_values') }}</h2>
 
         <div class="row g-4">
           <div class="col-lg-3 col-md-6 col-sm-12">
             <div class="valor-card">
-              <div class="valor-icon">
-                <i class="fa-solid fa-handshake"></i>
-              </div>
-              <div class="valor-title">Integridad</div>
-              <div class="valor-description">Actuamos con honestidad y transparencia en cada transacción y relación con nuestros clientes y partners.</div>
+              <div class="valor-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div class="valor-title">{{ __('general.val_integrity') }}</div>
+              <div class="valor-description">{{ __('general.val_integrity_desc') }}</div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 col-sm-12">
             <div class="valor-card">
-              <div class="valor-icon">
-                <i class="fa-solid fa-star"></i>
-              </div>
-              <div class="valor-title">Excelencia</div>
-              <div class="valor-description">Buscamos constantemente mejorar la calidad de nuestros servicios y productos para satisfacer tus expectativas.</div>
+              <div class="valor-icon"><i class="fa-solid fa-star"></i></div>
+              <div class="valor-title">{{ __('general.val_excellence') }}</div>
+              <div class="valor-description">{{ __('general.val_excellence_desc') }}</div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 col-sm-12">
             <div class="valor-card">
-              <div class="valor-icon">
-                <i class="fa-solid fa-lightbulb"></i>
-              </div>
-              <div class="valor-title">Innovación</div>
-              <div class="valor-description">Nos adaptamos a las nuevas tecnologías para ofrecer soluciones modernas y eficientes en el comercio digital.</div>
+              <div class="valor-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <div class="valor-title">{{ __('general.val_innovation') }}</div>
+              <div class="valor-description">{{ __('general.val_innovation_desc') }}</div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 col-sm-12">
             <div class="valor-card">
-              <div class="valor-icon">
-                <i class="fa-solid fa-leaf"></i>
-              </div>
-              <div class="valor-title">Sostenibilidad</div>
-              <div class="valor-description">Nos comprometemos con el cuidado del ambiente y contribuimos a un futuro más verde y sostenible.</div>
+              <div class="valor-icon"><i class="fa-solid fa-leaf"></i></div>
+              <div class="valor-title">{{ __('general.val_sustainability') }}</div>
+              <div class="valor-description">{{ __('general.val_sustainability_desc') }}</div>
             </div>
           </div>
         </div>
@@ -140,18 +132,16 @@
 
     <section class="py-5" style="background-color: var(--bg-color);">
       <div class="container">
-        <h2 class="section-title">Nuestra Esencia</h2>
+        <h2 class="section-title">{{ __('general.our_essence') }}</h2>
 
         <div class="row g-4">
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="esencia-card">
               <div class="esencia-title">
                 <i class="fa-solid fa-rocket"></i>
-                Misión
+                {{ __('general.mission') }}
               </div>
-              <div class="esencia-content">
-                Proporcionar una plataforma de compra en línea segura, accesible y confiable que conecte a millones de vendedores y compradores en Latinoamérica.
-              </div>
+              <div class="esencia-content">{{ __('general.mission_desc') }}</div>
             </div>
           </div>
 
@@ -159,11 +149,9 @@
             <div class="esencia-card">
               <div class="esencia-title">
                 <i class="fa-solid fa-eye"></i>
-                Visión
+                {{ __('general.vision') }}
               </div>
-              <div class="esencia-content">
-                Ser el marketplace más innovador, inclusivo y confiable de Latinoamérica, transformando la forma en que las personas compran y venden en línea.
-              </div>
+              <div class="esencia-content">{{ __('general.vision_desc') }}</div>
             </div>
           </div>
 
@@ -171,11 +159,9 @@
             <div class="esencia-card">
               <div class="esencia-title">
                 <i class="fa-solid fa-target"></i>
-                Objetivo
+                {{ __('general.objective') }}
               </div>
-              <div class="esencia-content">
-                Alcanzar 5 millones de usuarios activos, expandir a 10 países, y mantener los más altos estándares de calidad y seguridad en todas nuestras operaciones.
-              </div>
+              <div class="esencia-content">{{ __('general.objective_desc') }}</div>
             </div>
           </div>
         </div>
@@ -184,7 +170,7 @@
 
     <section class="py-5" style="background-color: var(--bg-card);">
       <div class="container">
-        <h2 class="section-title">Nuestro Equipo</h2>
+        <h2 class="section-title">{{ __('general.our_team') }}</h2>
 
         <div class="row g-4">
           <div class="col-lg-3 col-md-6 col-sm-12">
@@ -256,77 +242,65 @@
 
     <section class="py-5" style="background-color: var(--bg-color);">
       <div class="container">
-        <h2 class="section-title">Nuestras Instalaciones</h2>
+        <h2 class="section-title">{{ __('general.our_facilities') }}</h2>
 
         <div class="row g-4">
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-warehouse"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-warehouse"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Centro de Distribución</h5>
-                <p class="instalacion-description">Instalación moderna de 50,000 m² equipada con tecnología de automatización para garantizar entregas rápidas y seguras.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_distribution') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_distribution_desc') }}</p>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-server"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-server"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Centro de Datos</h5>
-                <p class="instalacion-description">Infraestructura tecnológica con servidores de última generación y sistemas de seguridad de clase mundial.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_data') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_data_desc') }}</p>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-headset"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-headset"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Centro de Atención</h5>
-                <p class="instalacion-description">Oficinas de soporte con equipos multilingües disponibles 24/7 para resolver cualquier consulta o incidencia.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_support') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_support_desc') }}</p>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-flask"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-flask"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Centro de Innovación</h5>
-                <p class="instalacion-description">Laboratorio de I+D donde desarrollamos nuevas tecnologías y mejoras para nuestros servicios.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_innovation') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_innovation_desc') }}</p>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-briefcase"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-briefcase"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Oficinas Corporativas</h5>
-                <p class="instalacion-description">Espacios de trabajo colaborativos diseñados para fomentar la creatividad y productividad de nuestro equipo.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_offices') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_offices_desc') }}</p>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="card instalacion-card">
-              <div class="instalacion-image">
-                <i class="fa-solid fa-leaf"></i>
-              </div>
+              <div class="instalacion-image"><i class="fa-solid fa-leaf"></i></div>
               <div class="card-body">
-                <h5 class="instalacion-title">Centro de Sostenibilidad</h5>
-                <p class="instalacion-description">Área verde con iniciativas ecológicas e instalaciones sustentables para reducir nuestro impacto ambiental.</p>
+                <h5 class="instalacion-title">{{ __('general.facility_green') }}</h5>
+                <p class="instalacion-description">{{ __('general.facility_green_desc') }}</p>
               </div>
             </div>
           </div>
@@ -336,7 +310,7 @@
 
     <section class="py-5" style="background-color: var(--bg-card);">
       <div class="container">
-        <h2 class="section-title">Nuestra Ubicación</h2>
+        <h2 class="section-title">{{ __('general.our_location') }}</h2>
 
         <div class="row g-4 align-items-center">
           <div class="col-lg-6 col-md-12">
@@ -345,42 +319,42 @@
 
           <div class="col-lg-6 col-md-12">
             <div class="p-4 rounded-3 border-start border-5 border-primary" style="background: var(--bg-color);">
-              <h3 class="fw-bold mb-4" style="color: var(--text-color);">Dirección Principal</h3>
-              
+              <h3 class="fw-bold mb-4" style="color: var(--text-color);">{{ __('general.main_address') }}</h3>
+
               <div style="margin-bottom: 30px;">
-                <h5 style="color: #0056FF; font-weight: bold; margin-bottom: 10px;">
-                  <i class="fa-solid fa-location-dot"></i> Dirección
+                <h5 style="color: var(--trux-primary); font-weight: bold; margin-bottom: 10px;">
+                  <i class="fa-solid fa-location-dot"></i> {{ __('general.address_label') }}
                 </h5>
-                <p style="color: #333; margin: 0;">Calle Principal 123, Piso 10, Centro Empresarial</p>
-                <p style="color: #333; margin: 0;">Lima, Perú - Código Postal: 15001</p>
+                <p style="color: var(--text-color); margin: 0;">Calle Principal 123, Piso 10, Centro Empresarial</p>
+                <p style="color: var(--text-color); margin: 0;">Lima, Perú - Código Postal: 15001</p>
               </div>
 
               <div style="margin-bottom: 30px;">
-                <h5 style="color: #0056FF; font-weight: bold; margin-bottom: 10px;">
-                  <i class="fa-solid fa-phone"></i> Teléfono
+                <h5 style="color: var(--trux-primary); font-weight: bold; margin-bottom: 10px;">
+                  <i class="fa-solid fa-phone"></i> {{ __('general.phone_label') }}
                 </h5>
-                <p style="color: #333; margin: 0;">+51 (1) 234-5678</p>
-                <p style="color: #333; margin: 0;">+51 (1) 234-5679</p>
+                <p style="color: var(--text-color); margin: 0;">+51 (1) 234-5678</p>
+                <p style="color: var(--text-color); margin: 0;">+51 (1) 234-5679</p>
               </div>
 
               <div style="margin-bottom: 30px;">
-                <h5 style="color: #0056FF; font-weight: bold; margin-bottom: 10px;">
-                  <i class="fa-solid fa-envelope"></i> Email
+                <h5 style="color: var(--trux-primary); font-weight: bold; margin-bottom: 10px;">
+                  <i class="fa-solid fa-envelope"></i> {{ __('general.email_label') }}
                 </h5>
-                <p style="color: #333; margin: 0;">contacto@truxup.com</p>
-                <p style="color: #333; margin: 0;">soporte@truxup.com</p>
+                <p style="color: var(--text-color); margin: 0;">contacto@truxup.com</p>
+                <p style="color: var(--text-color); margin: 0;">soporte@truxup.com</p>
               </div>
 
               <div style="margin-bottom: 30px;">
-                <h5 style="color: #0056FF; font-weight: bold; margin-bottom: 10px;">
-                  <i class="fa-solid fa-clock"></i> Horario
+                <h5 style="color: var(--trux-primary); font-weight: bold; margin-bottom: 10px;">
+                  <i class="fa-solid fa-clock"></i> {{ __('general.schedule') }}
                 </h5>
-                <p style="color: #333; margin: 0;">Lunes - Viernes: 9:00 AM - 6:00 PM</p>
-                <p style="color: #333; margin: 0;">Sábado: 10:00 AM - 2:00 PM</p>
-                <p style="color: #333; margin: 0;">Domingo: Cerrado</p>
+                <p style="color: var(--text-color); margin: 0;">{{ __('general.schedule_weekday') }}</p>
+                <p style="color: var(--text-color); margin: 0;">{{ __('general.schedule_saturday') }}</p>
+                <p style="color: var(--text-color); margin: 0;">{{ __('general.schedule_sunday') }}</p>
               </div>
 
-              <a href="#formulario-contacto" class="btn btn-primary" style="width: 100%; background: #0056FF; border: none; padding: 12px 0; font-size: 1.1rem;">Contactar Ahora</a>
+              <a href="#formulario-contacto" class="btn btn-primary" style="width: 100%; background: #0056FF; border: none; padding: 12px 0; font-size: 1.1rem;">{{ __('general.contact_now') }}</a>
             </div>
           </div>
         </div>
@@ -392,75 +366,83 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-lg-8 col-md-10 col-sm-12">
-            <h2 class="section-title">Formulario de Contacto</h2>
-            <p class="text-center text-muted mb-5">Cuéntanos cómo podemos ayudarte. Nos pondremos en contacto pronto.</p>
-            
-            <form class="p-4 rounded-3 shadow-sm border" style="background: var(--bg-card);">
+            <h2 class="section-title">{{ __('general.contact_form') }}</h2>
+            <p class="text-center text-muted mb-5">{{ __('general.contact_form_desc') }}</p>
+            @if(session('contact_success'))
+              <div class="alert alert-success">
+                {{ session('contact_success') }}
+              </div>
+            @endif
+
+            @if($errors->any())
+              <div class="alert alert-danger">
+                <ul class="mb-0">
+                  @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                  @endforeach
+                </ul>
+              </div>
+            @endif
+            <form  id="contactForm" action="{{ route('contact.send') }}" method="POST" class="p-4 rounded-3 shadow-sm border" style="background: var(--bg-card);">
+              @csrf
               <div class="row">
-                <!-- Nombre -->
                 <div class="col-md-6 col-sm-12 mb-3">
-                  <label for="nombre" style="color: #002B5B; font-weight: bold; margin-bottom: 8px; display: block;">Nombre Completo</label>
-                  <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" style="border: 2px solid #e0e0e0; padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;" required>
+                  <label for="nombre" style="color: var(--trux-primary); font-weight: bold; margin-bottom: 8px; display: block;">{{ __('general.full_name') }}</label>
+                  <input type="text" name="nombre" class="form-control" id="nombre" placeholder="{{ __('general.your_name') }}" style="border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;" required>
                 </div>
 
-                <!-- Email -->
                 <div class="col-md-6 col-sm-12 mb-3">
-                  <label for="email" style="color: #002B5B; font-weight: bold; margin-bottom: 8px; display: block;">Correo Electrónico</label>
-                  <input type="email" class="form-control" id="email" placeholder="tu@email.com" style="border: 2px solid #e0e0e0; padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;" required>
+                  <label for="email" style="color: var(--trux-primary); font-weight: bold; margin-bottom: 8px; display: block;">{{ __('general.email') }}</label>
+                  <input type="email" name="email" class="form-control" id="email" placeholder="{{ __('general.newsletter_placeholder') }}" style="border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;" required>
                 </div>
               </div>
 
               <div class="row">
-                <!-- Teléfono -->
                 <div class="col-md-6 col-sm-12 mb-3">
-                  <label for="telefono" style="color: #002B5B; font-weight: bold; margin-bottom: 8px; display: block;">Teléfono</label>
-                  <input type="tel" class="form-control" id="telefono" placeholder="+51 (1) 234-5678" style="border: 2px solid #e0e0e0; padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;">
+                  <label for="telefono" style="color: var(--trux-primary); font-weight: bold; margin-bottom: 8px; display: block;">{{ __('general.phone') }}</label>
+                  <input type="tel" name="telefono" class="form-control" id="telefono" placeholder="+51 (1) 234-5678" style="border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease; background: var(--input-bg); color: var(--text-color);">
                 </div>
 
-                <!-- Asunto -->
                 <div class="col-md-6 col-sm-12 mb-3">
-                  <label for="asunto" style="color: #002B5B; font-weight: bold; margin-bottom: 8px; display: block;">Asunto</label>
-                  <input type="text" class="form-control" id="asunto" placeholder="¿Cuál es tu consulta?" style="border: 2px solid #e0e0e0; padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease;" required>
+                  <label for="asunto" style="color: var(--trux-primary); font-weight: bold; margin-bottom: 8px; display: block;">{{ __('general.subject') }}</label>
+                  <input type="text" name="asunto" class="form-control" id="asunto" placeholder="{{ __('general.subject_placeholder') }}" style="border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease; background: var(--input-bg); color: var(--text-color);" required>
                 </div>
               </div>
 
-              <!-- Mensaje -->
               <div class="mb-3">
-                <label for="mensaje" style="color: #002B5B; font-weight: bold; margin-bottom: 8px; display: block;">Mensaje</label>
-                <textarea class="form-control" id="mensaje" rows="6" placeholder="Cuéntanos tu mensaje o consulta en detalle..." style="border: 2px solid #e0e0e0; padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease; resize: none;" required></textarea>
+                <label for="mensaje" style="color: var(--trux-primary); font-weight: bold; margin-bottom: 8px; display: block;">{{ __('general.message') }}</label>
+                <textarea class="form-control" name="mensaje" id="mensaje" rows="6" placeholder="{{ __('general.message_placeholder') }}" style="border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 8px; transition: all 0.3s ease; resize: none; background: var(--input-bg); color: var(--text-color);" required></textarea>
               </div>
 
-              <!-- Checkbox -->
               <div class="form-check mb-4">
-                <input class="form-check-input" type="checkbox" id="terminos" style="border: 2px solid #0056FF; accent-color: #0056FF;" required>
-                <label class="form-check-label" for="terminos" style="color: #555; margin-left: 8px;">
-                  Acepto los términos y condiciones y la política de privacidad
+                <input class="form-check-input" type="checkbox" name="terminos" id="terminos" value="1" style="border: 2px solid #0056FF; accent-color: #0056FF;" required>
+                <label class="form-check-label" for="terminos" style="color: var(--text-muted); margin-left: 8px;">
+                  {{ __('general.accept_terms_privacy') }}
                 </label>
               </div>
 
-              <!-- Botón Enviar -->
               <button type="submit" class="btn btn-primary w-100" style="background: linear-gradient(135deg, #0056FF 0%, #003d99 100%); border: none; padding: 14px 0; font-size: 1.1rem; font-weight: bold; border-radius: 8px; transition: all 0.3s ease;">
-                <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+                <i class="fa-solid fa-paper-plane"></i> {{ __('general.send_message') }}
               </button>
+              <div id="contactMessage" class="mt-3"></div>
             </form>
 
-            <!-- Información adicional -->
-            <div style="margin-top: 40px; padding: 30px; background: white; border-radius: 15px; border-left: 5px solid #0056FF;">
-              <div class="row g-4 text-center">
-                <div class="col-md-4 col-sm-12">
-                  <i class="fa-solid fa-phone" style="font-size: 2rem; color: #0056FF; margin-bottom: 10px; display: block;"></i>
-                  <h5 style="color: #002B5B; font-weight: bold;">Teléfono</h5>
-                  <p style="color: #555;">+51 (1) 234-5678</p>
+            <div style="margin-top: 40px; padding: 30px; background: var(--bg-card); border-radius: 15px; border-left: 5px solid #0056FF;">
+              <div class="row g-4">
+                <div class="col-md-4 col-sm-12 d-flex flex-column align-items-center text-center">
+                  <i class="fa-solid fa-phone" style="font-size: 2rem; color: var(--trux-primary); margin-bottom: 10px;"></i>
+                  <h5 style="color: var(--title-color); font-weight: bold;">{{ __('general.phone_label') }}</h5>
+                  <p style="color: var(--text-muted);">+51 (1) 234-5678</p>
                 </div>
-                <div class="col-md-4 col-sm-12">
-                  <i class="fa-solid fa-envelope" style="font-size: 2rem; color: #0056FF; margin-bottom: 10px; display: block;"></i>
-                  <h5 style="color: #002B5B; font-weight: bold;">Email</h5>
-                  <p style="color: #555;">contacto@truxup.com</p>
+                <div class="col-md-4 col-sm-12 d-flex flex-column align-items-center text-center">
+                  <i class="fa-solid fa-envelope" style="font-size: 2rem; color: var(--trux-primary); margin-bottom: 10px;"></i>
+                  <h5 style="color: var(--title-color); font-weight: bold;">{{ __('general.email_label') }}</h5>
+                  <p style="color: var(--text-muted);">contacto@truxup.com</p>
                 </div>
-                <div class="col-md-4 col-sm-12">
-                  <i class="fa-solid fa-clock" style="font-size: 2rem; color: #0056FF; margin-bottom: 10px; display: block;"></i>
-                  <h5 style="color: #002B5B; font-weight: bold;">Horario</h5>
-                  <p style="color: #555;">Lun-Vie 9AM-6PM</p>
+                <div class="col-md-4 col-sm-12 d-flex flex-column align-items-center text-center">
+                  <i class="fa-solid fa-clock" style="font-size: 2rem; color: var(--trux-primary); margin-bottom: 10px;"></i>
+                  <h5 style="color: var(--title-color); font-weight: bold;">{{ __('general.schedule') }}</h5>
+                  <p style="color: var(--text-muted);">{{ __('general.schedule_weekday') }}</p>
                 </div>
               </div>
             </div>
@@ -470,16 +452,80 @@
     </section>
 
 
-<div id="global-footer"></div>
+@endsection
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <script src="js/alerts.js"></script>
-    <script src="js/cart.js"></script>
-    <script>
-    // Formulario de contacto con toast
-    document.querySelector('#formulario-contacto form')?.addEventListener('submit', function(e) {
-      e.preventDefault();
-      showToast('¡Mensaje enviado! Nos pondremos en contacto pronto.', 'success');
-      this.reset();
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contactForm');
+    const messageBox = document.getElementById('contactMessage');
+
+    if (!form || !messageBox) return;
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.innerHTML;
+        const formData = new FormData(form);
+
+        messageBox.innerHTML = `
+            <div class="alert alert-info mb-0">
+                Enviando mensaje...
+            </div>
+        `;
+
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                messageBox.innerHTML = `
+                    <div class="alert alert-success mb-0">
+                        ${data.message || '¡Mensaje enviado correctamente!'}
+                    </div>
+                `;
+
+                form.reset();
+            } else {
+                let errorMessage = 'No se pudo enviar el mensaje.';
+
+                if (data.errors) {
+                    errorMessage = Object.values(data.errors)
+                        .flat()
+                        .join('<br>');
+                } else if (data.message) {
+                    errorMessage = data.message;
+                }
+
+                messageBox.innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        ${errorMessage}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            messageBox.innerHTML = `
+                <div class="alert alert-danger mb-0">
+                    Ocurrió un error al enviar el mensaje. Inténtalo nuevamente.
+                </div>
+            `;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonText;
+        }
     });
-    </script>
+});
+</script>
+@endpush

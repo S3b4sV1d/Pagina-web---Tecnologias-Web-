@@ -1,0 +1,17 @@
+En el proyecto se manejan tres perfiles: Administrador, Cliente e Invitado.
+
+- Administrador: Realiza operaciones CRUD y puede interactuar con la página.
+
+Credenciales:
+
+CORREO: admin@truxup.com
+CONTRASEÑA: admin123
+
+- Cliente: Puede interactuar ver información de la empresa, ver productos (puede comprar) y personalizar su perfil.
+
+Credenciales:
+
+CORREO: cliente@truxup.com
+CONTRASEÑA: cliente123
+
+- Invitado: Puede interactuar ver información de la empresa, ver productos (no puede comprar) y crearse una cuenta (Ingresando datos o login social).

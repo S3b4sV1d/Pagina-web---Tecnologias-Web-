@@ -5,46 +5,83 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Venta;
 use App\Models\DetalleVenta;
+use App\Models\Producto;
+use App\Models\Carrito;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CheckoutController extends Controller
 {
-    public function procesar()
+    /**
+     * Procesa la orden de compra final.
+     */
+    public function procesar(Request $request)
     {
-        $carrito = session()->get('carrito', []);
+        $direccion_id = $request->input('direccion_id');
+        $metodo_pago = $request->input('metodo_pago', 'Tarjeta');
 
-        if(empty($carrito)) {
-            return redirect()->back()->with('error', 'Carrito vacío');
-        }
+        try {
+            DB::beginTransaction();
 
-        $total = 0;
+            // Obtener carrito directamente desde la BD
+            $carrito = Carrito::with('producto')
+                ->where('user_id', auth()->id())
+                ->get();
 
-        // Calcular total
-        foreach ($carrito as $item) {
-            $total += $item['precio'] * $item['cantidad'];
-        }
+            if ($carrito->isEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'El carrito está vacío'
+                ], 400);
+            }
 
-        // Crear venta
-        $venta = Venta::create([
-            'user_id' => auth()->id(),
-            'fecha_venta' => now(),
-            'total' => $total,
-            'estado' => 1,
-            'metodo_pago' => 'efectivo'
-        ]);
+            $total = 0;
 
-        // Guardar detalle de venta
-        foreach ($carrito as $id => $item) {
-            DetalleVenta::create([
-                'venta_id' => $venta->id,
-                'producto_id' => $id,
-                'cantidad' => $item['cantidad'],
-                'precio_unitario' => $item['precio']
+            foreach ($carrito as $item) {
+                $total += $item->precio_unitario * $item->cantidad;
+            }
+
+            // Crear venta
+            $venta = Venta::create([
+                'user_id'      => auth()->id(),
+                'fecha_venta'  => now(),
+                'total'        => $total,
+                'estado'       => Venta::ESTADO_PENDIENTE,
+                'metodo_pago'  => $metodo_pago,
+                'direccion_id' => $direccion_id,
+                'costo_envio'  => 0,
             ]);
+
+            // Crear detalles de venta
+            foreach ($carrito as $item) {
+                DetalleVenta::create([
+                    'venta_id'        => $venta->id,
+                    'producto_id'     => $item->producto_id,
+                    'cantidad'        => $item->cantidad,
+                    'precio_unitario' => $item->precio_unitario,
+                ]);
+            }
+
+            // Vaciar carrito después de comprar
+            Carrito::where('user_id', auth()->id())->delete();
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'order_id' => $venta->id,
+                'message' => 'Compra realizada correctamente'
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error("Error en checkout: " . $e->getMessage());
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al procesar la compra: ' . $e->getMessage()
+            ], 500);
         }
-
-        // Vaciar carrito
-        session()->forget('carrito');
-
-        return redirect('/productos')->with('success', 'Compra realizada correctamente');
     }
 }

@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Panel de Administración | Trux-up</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles/estilos.css">
+  <script>
+    window.BASE_URL = "{{ url('/') }}";
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  @vite(['resources/css/estilos.css'])
   <script src="https://kit.fontawesome.com/4df0087ba8.js" crossorigin="anonymous"></script>
-  <script type="module" src="js/admin.js"></script>
   <style>
     :root {
       --trux-admin-blue: #0056FF;
@@ -46,6 +49,28 @@
     .sidebar-link.active { background: var(--trux-admin-blue); color: white; }
     .admin-section { animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* MEJORAS RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-tabs { 
+        display: flex; 
+        flex-wrap: nowrap; 
+        overflow-x: auto; 
+        padding-bottom: 5px;
+        -webkit-overflow-scrolling: touch;
+        border-bottom: none;
+      }
+      .nav-tabs .nav-link { white-space: nowrap; padding: 10px 15px; font-size: 0.9rem; border-bottom: 2px solid transparent; }
+      .nav-tabs .nav-link.active { border-bottom: 3px solid var(--trux-admin-blue); }
+      .nav-tabs::-webkit-scrollbar { height: 4px; }
+      .nav-tabs::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+      
+      h1 { font-size: 1.8rem !important; }
+      .container-fluid { padding: 1.2rem !important; }
+      .stat-card { margin-bottom: 1rem; }
+      
+      .d-mobile-none { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -56,13 +81,13 @@
     <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
       <div class="container-fluid">
         <a class="navbar-brand text-white fw-bold d-flex align-items-center" href="#">
-          <i class="fa-solid fa-shield me-2"></i> Trux-up Admin Panel
+          <i class="fa-solid fa-shield me-2"></i> <span class="d-none d-sm-inline">Trux-up Admin Panel</span><span class="d-sm-none">Admin</span>
         </a>
-        <div class="ms-auto d-flex align-items-center gap-4 text-white-50">
-          <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 border-white-50 text-white-50" style="font-size: 0.8rem;">
-            <i class="fa-solid fa-house me-1"></i> Volver al Sitio
+        <div class="ms-auto d-flex align-items-center gap-2 gap-md-4 text-white-50">
+          <a href="{{ route('home') }}" class="text-white-50 text-decoration-none small d-flex align-items-center gap-1" title="Ir a la web" style="transition: color 0.2s;">
+            <i class="fa-solid fa-house"></i> <span class="d-none d-md-inline">Ver Sitio</span>
           </a>
-          <a href="#" class="text-white-50 text-decoration-none small"><i class="fa-solid fa-bell me-1"></i> Notificaciones</a>
+          <a href="#" class="text-white-50 text-decoration-none small d-none d-md-inline"><i class="fa-solid fa-bell me-1"></i></a>
           <a href="#" class="text-white fs-4"><i class="fa-solid fa-user-circle"></i></a>
         </div>
       </div>
@@ -70,11 +95,11 @@
 
     <div class="container-fluid p-lg-5 p-4">
       <!-- Header Título -->
-      <div class="mb-5">
+      <div class="mb-4 mb-lg-5">
         <h1 class="fw-bold" style="color: var(--trux-admin-dark); font-size: 2.5rem;">
-          <i class="fa-solid fa-chart-line text-primary me-3"></i>Panel de Administración
+          <i class="fa-solid fa-chart-line text-primary me-3"></i>Panel
         </h1>
-        <p class="text-muted fs-5">Gestiona estadísticas de productos y pedidos</p>
+        <p class="text-muted fs-5 d-none d-md-block">Gestiona estadísticas de productos y pedidos</p>
       </div>
 
       <!-- Tabs de Navegación -->
@@ -92,14 +117,6 @@
         <li class="nav-item">
           <a class="nav-link" data-bs-toggle="tab" href="#productos">
             <i class="fa-solid fa-box me-2"></i>Gestión de Catálogo
-          </a>
-        </li>
-        <li class="nav-item ms-auto d-flex gap-2 align-items-center">
-          <button id="btn-clear-cache" class="btn btn-outline-warning btn-sm rounded-pill px-3">
-            <i class="fa-solid fa-broom me-1"></i>Limpiar Cache
-          </button>
-          <a href="index.html" class="btn btn-sm btn-light text-primary fw-bold rounded-pill px-4 shadow-sm border-0 transition-hover">
-            <i class="fa-solid fa-arrow-left-long me-2"></i>Tienda
           </a>
         </li>
       </ul>
@@ -183,7 +200,13 @@
         <!-- SECCIÓN 2: PEDIDOS -->
         <section class="tab-pane fade admin-section" id="pedidos">
           <div class="card border-0 shadow-sm p-4">
-            <h3 class="fw-bold mb-4">Lista de Pedidos</h3>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="fw-bold mb-0">Lista de Pedidos</h3>
+              <div class="input-group input-group-sm" style="max-width: 300px;">
+                <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" class="form-control border-start-0" id="admin-order-search" placeholder="Buscar por pedido o cliente...">
+              </div>
+            </div>
             <div class="table-responsive">
               <table class="table table-hover align-middle border-0">
                 <thead class="bg-light text-muted small text-uppercase">
@@ -217,7 +240,7 @@
               <div class="d-flex gap-2">
                 <div class="input-group input-group-sm" style="max-width: 250px;">
                   <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-search text-muted"></i></span>
-                  <input type="text" class="form-control border-start-0" id="admin-product-search" placeholder="Buscar producto...">
+                  <input type="text" class="form-control border-start-0" id="admin-product-search" placeholder="Buscar por producto o categoría...">
                 </div>
                 <button id="btn-nuevo-producto" class="btn btn-primary px-4 rounded-pill shadow-sm"><i class="fa-solid fa-plus me-2"></i>Nuevo Producto</button>
               </div>
@@ -255,6 +278,7 @@
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <form id="form-nuevo-producto">
+            <input type="hidden" id="prod-id" name="id">
             <div class="modal-body p-4">
               <div class="row g-3">
                 <div class="col-md-8">
@@ -275,9 +299,13 @@
                   <label class="form-label fw-bold">Stock Inicial</label>
                   <input type="number" name="stock" class="form-control rounded-3" value="50" required>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" id="image-field-wrapper">
                   <label class="form-label fw-bold">Imagen (Archivo)</label>
-                  <input type="file" name="image" class="form-control rounded-3" accept="image/*" required>
+                  <input type="file" id="prod-image" name="image" class="form-control rounded-3" accept="image/*">
+                  <small id="image-help-text" class="text-muted d-none">Deja vacío para conservar la imagen actual.</small>
+                  <div id="current-image-preview" class="mt-2 d-none">
+                    <img id="current-image-thumb" src="" width="60" height="60" style="object-fit:cover; border-radius:8px; border:1px solid #eee;" alt="Imagen actual">
+                  </div>
                 </div>
                 <div class="col-12">
                   <label class="form-label fw-bold">Descripción</label>
@@ -305,16 +333,16 @@
           <div class="modal-body p-3">
             <input type="hidden" id="status-order-id">
             <div class="list-group list-group-flush rounded-3 border">
-              <button type="button" onclick="updateOrderStatus('processing')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-                <span class="p-1 rounded-circle bg-warning"></span> En Proceso
+              <button type="button" onclick="updateOrderStatus('pagado')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                <span class="p-1 rounded-circle bg-warning"></span> Pagado
               </button>
-              <button type="button" onclick="updateOrderStatus('shipped')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+              <button type="button" onclick="updateOrderStatus('enviado')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
                 <span class="p-1 rounded-circle bg-info"></span> Enviado
               </button>
-              <button type="button" onclick="updateOrderStatus('delivered')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-                <span class="p-1 rounded-circle bg-success"></span> Entregado
+              <button type="button" onclick="updateOrderStatus('completado')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                <span class="p-1 rounded-circle bg-success"></span> Completado
               </button>
-              <button type="button" onclick="updateOrderStatus('cancelled')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+              <button type="button" onclick="updateOrderStatus('cancelado')" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
                 <span class="p-1 rounded-circle bg-danger"></span> Cancelado
               </button>
             </div>
@@ -323,8 +351,78 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/alerts.js"></script>
-    <script src="js/admin.js"></script>
+    <!-- Modal Detalles de Pedido -->
+  <div class="modal fade" id="modalDetallePedido" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white border-0">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-receipt me-2"></i>Detalle del Pedido <span id="det-nro-pedido"></span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <h6 class="text-muted text-uppercase small fw-bold mb-3">Información del Cliente</h6>
+              <div class="p-3 bg-light rounded-3">
+                <div class="fw-bold mb-1" id="det-cliente-nombre">-</div>
+                <div class="small text-muted mb-1"><i class="fa-solid fa-envelope me-2"></i><span id="det-cliente-email">-</span></div>
+                <div class="small text-muted"><i class="fa-solid fa-phone me-2"></i><span id="det-cliente-tel">-</span></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-muted text-uppercase small fw-bold mb-3">Envío y Pago</h6>
+              <div class="p-3 bg-light rounded-3">
+                <div class="small mb-1"><strong>Dirección:</strong> <span id="det-direccion">-</span></div>
+                <div class="small mb-1"><strong>Método de Pago:</strong> <span id="det-metodo-pago">Tarjeta de Crédito</span></div>
+                <div class="small"><strong>Fecha:</strong> <span id="det-fecha">-</span></div>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="text-muted text-uppercase small fw-bold mb-3">Productos</h6>
+          <div class="table-responsive mb-4">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Producto</th>
+                  <th class="text-center">Cant.</th>
+                  <th class="text-end">Precio Unit.</th>
+                  <th class="text-end">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="det-items-tabla">
+                <!-- Se llena vía JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row justify-content-end">
+            <div class="col-md-5">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal:</span>
+                <span class="fw-bold" id="det-subtotal">S/. 0.00</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Envío:</span>
+                <span class="text-success fw-bold">Gratis</span>
+              </div>
+              <hr>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold">Total:</span>
+                <span class="fs-4 fw-bold text-primary" id="det-total">S/. 0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <a id="btn-imprimir-boleta" href="#" target="_blank" class="btn btn-primary"><i class="fa-solid fa-print me-2"></i>Imprimir Factura</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @vite(['resources/js/alerts.js', 'resources/js/admin.js'])
 </body>
 </html>
